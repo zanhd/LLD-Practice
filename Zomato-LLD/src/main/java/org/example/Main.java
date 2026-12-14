@@ -32,8 +32,16 @@ public class Main {
         // if payment is successful, order will be created
         if (paymentEntityResponse.status == PaymentStatus.SUCCESS) {
             Entity.OrderEntity orderEntity = Service.OrderService.getInstance().createOrder(userEntity.id, new Entity.OrderEntity(paymentEntity));
-            System.out.println(orderEntity.orderStatus);
-            System.out.println(orderEntity.paymentEntity.status);
+            System.out.println("payment : " + orderEntity.paymentEntity.status);
+            System.out.println("orderState : " + orderEntity.orderState.getClass().getSimpleName());
+
+            // delivery agent will pick order
+            Service.OrderService.getInstance().getOrder(orderEntity.id).orderState.pickUpByDeliveryAgent(orderEntity);
+            System.out.println("orderState : " + orderEntity.orderState.getClass().getSimpleName());
+
+            // once delivered, agent will mark it as delivered
+            Service.OrderService.getInstance().getOrder(orderEntity.id).orderState.deliver(orderEntity);
+            System.out.println("orderState : " + orderEntity.orderState.getClass().getSimpleName());
         }
     }
 }

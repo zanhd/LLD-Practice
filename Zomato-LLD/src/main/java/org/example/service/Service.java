@@ -2,6 +2,7 @@ package org.example.service;
 
 import org.example.entity.Entity;
 import org.example.enums.City;
+import org.example.enums.OrderStatus;
 import org.example.enums.PaymentMode;
 import org.example.enums.PaymentStatus;
 import org.example.repository.Repository;
@@ -172,6 +173,10 @@ public class Service {
 
             cartRepository.save(cartEntity);
             return repository.save(entity);
+        }
+
+        public Entity.OrderEntity getOrder(UUID id) {
+            return repository.getById(id);
         }
     }
 

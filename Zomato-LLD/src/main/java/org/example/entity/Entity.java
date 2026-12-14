@@ -3,6 +3,8 @@ package org.example.entity;
 import org.example.enums.City;
 import org.example.enums.OrderStatus;
 import org.example.enums.PaymentStatus;
+import org.example.orderState.OrderState;
+import org.example.orderState.createdOrderState;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -68,12 +70,12 @@ public class Entity {
 
     public static class OrderEntity {
         public UUID id;
-        public OrderStatus orderStatus;
+        public OrderState orderState;
         public List<MenuItem> menuItems;
         public PaymentEntity paymentEntity;
 
         public OrderEntity(PaymentEntity paymentEntity) {
-            this.orderStatus = OrderStatus.CREATED;
+            this.orderState = new createdOrderState();
             this.paymentEntity = paymentEntity;
         }
     }
